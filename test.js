@@ -49,7 +49,17 @@ console.log(bst.depth(67))
 console.log(bst.depth(6345))
 console.log(bst.depth(10))
 
-console.log(bst.heightOfTree())
+console.log(bst.height(9))
+console.log(bst.height(8))
+console.log(bst.height(67))
+console.log(bst.height(6345))
+console.log(bst.height(10))
+
+bst.insert(10);
+console.log(bst.depth(10))
+console.log(bst.height(10))
+console.log(bst.height(8))
+
 
 
 

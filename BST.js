@@ -165,16 +165,24 @@ export class BST {
         return this.depth(value, node.right, count + 1);
     }
 
-    heightOfTree = () => {
-        const value = this.root.data;
-        return this.height(value);
+    #findNode = (value, node = this.root) => {
+        if (node === null) return null;
+        if (node.data === value) return node;
+        if( value < node.data) return this.#findNode(value, node.left);
+        return this.#findNode(value, node.right);
     }
 
     height = (value) => {
-        const heightOfValue = this.depth(value);
-        const heightOfTree = this.heightOfTree();
-
-        if (heightOfValue === undefined) return undefined;
-        return (heightOfTree - heightOfValue);
+        if(!this.includes(value)) return undefined;
+        else{
+            const node = this.#findNode(value);
+            const heightHelper = (node) => {
+                if (node === null) return -1;
+                const leftHeight = heightHelper(node.left);
+                const rightHeight = heightHelper(node.right);
+                return Math.max(leftHeight, rightHeight) + 1;
+            }
+            return heightHelper(node);
+        }
     }
 }
