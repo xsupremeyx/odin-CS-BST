@@ -91,4 +91,20 @@ export class BST {
         }
         return node;
     }
+
+    levelOrderForEach = (callback) => {
+        if ( callback !== null && typeof callback !== 'function'){
+            throw new Error('Callback is not a function!');
+        }
+        else{
+            const queue = [];
+            queue.push(this.root);
+            while (queue.length > 0){
+                const node = queue.shift();
+                callback(node.data);
+                if(node.left !== null) queue.push(node.left);
+                if(node.right !== null) queue.push(node.right);
+            }
+        }
+    }
 }
