@@ -146,7 +146,7 @@ export class BST {
     }
 
     numberofNodes = () => {
-        let nodes = -1;
+        let nodes = 0;
         const countNodes = () => {
             nodes++;
         }
@@ -166,23 +166,21 @@ export class BST {
     }
 
     #findNode = (value, node = this.root) => {
-        if (node === null) return null;
+        if (node === null) return undefined;
         if (node.data === value) return node;
         if( value < node.data) return this.#findNode(value, node.left);
         return this.#findNode(value, node.right);
     }
 
     height = (value) => {
-        if(!this.includes(value)) return undefined;
-        else{
-            const node = this.#findNode(value);
-            const heightHelper = (node) => {
-                if (node === null) return -1;
-                const leftHeight = heightHelper(node.left);
-                const rightHeight = heightHelper(node.right);
-                return Math.max(leftHeight, rightHeight) + 1;
-            }
-            return heightHelper(node);
+        const node = this.#findNode(value);
+        if (node === undefined) return undefined;
+        const heightHelper = (node) => {
+            if (node === null) return -1;
+            const leftHeight = heightHelper(node.left);
+            const rightHeight = heightHelper(node.right);
+            return Math.max(leftHeight, rightHeight) + 1;
         }
+        return heightHelper(node);
     }
 }
