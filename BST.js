@@ -107,4 +107,41 @@ export class BST {
             }
         }
     }
+
+    inOrderForEach = (callback, node = this.root) => {
+        if ( callback !== null && typeof callback !== 'function'){
+            throw new Error('Callback is not a function!');
+        }
+        else{
+            if (node === null) return;
+            this.inOrderForEach(callback, node.left);
+            callback(node.data);
+            this.inOrderForEach(callback, node.right);
+        }
+    }
+
+    preOrderForEach = (callback, node = this.root) => {
+        if ( callback !== null && typeof callback !== 'function'){
+            throw new Error('Callback is not a function!');
+        }
+        else{
+            if (node === null) return;
+            callback(node.data);
+            this.preOrderForEach(callback, node.left);
+            this.preOrderForEach(callback, node.right);
+        }
+    }
+
+    postOrderForEach = (callback, node = this.root) => {
+        if ( callback !== null && typeof callback !== 'function'){
+            throw new Error('Callback is not a function!');
+        }
+        else{
+            if (node === null) return;
+            this.postOrderForEach(callback, node.left);
+            this.postOrderForEach(callback, node.right);
+            callback(node.data);
+
+        }
+    }
 }

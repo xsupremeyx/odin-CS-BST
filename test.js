@@ -31,4 +31,12 @@ const bst = new BST([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 // bst.prettyPrint(bst.root);
 
 bst.prettyPrint(bst.root);
-bst.levelOrderForEach((value) => console.log(value));
+// const logValue = (value) => console.log(value);
+// console.log('Level Order:');
+// bst.levelOrderForEach(logValue);
+// console.log('Post Order:');
+// bst.postOrderForEach(logValue);
+// console.log('Pre Order:');
+// bst.preOrderForEach(logValue);
+// console.log('In Order:');
+// bst.inOrderForEach(logValue);
