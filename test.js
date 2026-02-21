@@ -56,9 +56,14 @@ console.log(bst.height(6345))
 console.log(bst.height(10))
 
 bst.insert(10);
-console.log(bst.depth(10))
-console.log(bst.height(10))
-console.log(bst.height(8))
+// console.log(bst.depth(10))
+// console.log(bst.height(10))
+// console.log(bst.height(8))
+bst.prettyPrint(bst.root);
+console.log(bst.isBalanced())
+bst.rebalance();
+bst.prettyPrint(bst.root);
+console.log(bst.isBalanced())
 
 
 

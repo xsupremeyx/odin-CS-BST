@@ -183,4 +183,23 @@ export class BST {
         }
         return heightHelper(node);
     }
+
+    isBalanced = () => {
+        const checkBalance = (node) => {
+            if (node === null) return 0;
+            const leftHeight = checkBalance(node.left);
+            if (leftHeight === -1) return -1;
+            const rightHeight = checkBalance(node.right);
+            if (rightHeight === -1) return -1;
+            if (Math.abs(leftHeight - rightHeight) > 1) return -1;
+            return Math.max(leftHeight, rightHeight) + 1;
+        }
+        return checkBalance(this.root) !== -1;
+    }
+
+    rebalance = () => {
+        const newValues = [];
+        this.inOrderForEach((value) => newValues.push(value));
+        this.root = this.#buildTree(newValues);
+    }
 }
