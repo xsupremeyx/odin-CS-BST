@@ -1,70 +1,54 @@
 import {BST} from './BST.js';
 
-const bst = new BST([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
-// bst.prettyPrint(bst.root);
-// bst.includes(9) ? console.log('Found 9') : console.log('9 not found');
-// bst.includes(10) ? console.log('Found 10') : console.log('10 not found');
+// Gives random array of random amount of numbers between 0 to 100
+const randomArray = Array.from({length: Math.floor(Math.random() * 20) + 1}, () => Math.floor(Math.random() * 100));
+console.log('Random Array:', randomArray);
 
-// bst.insert(10);
-// // bst.insert(9);
-// // bst.prettyPrint(bst.root);
-// // bst.includes(10) ? console.log('Found 10') : console.log('10 not found');
-
-// bst.prettyPrint(bst.root);
-
-// bst.deleteItem(10);
-// bst.prettyPrint(bst.root);
-// // bst.includes(10) ? console.log('Found 10') : console.log('10 not found');
-
-// bst.deleteItem(9);
-// bst.prettyPrint(bst.root);
-// // bst.includes(9) ? console.log('Found 9') : console.log('9 not found');
-
-// bst.deleteItem(23);
-// bst.prettyPrint(bst.root);
-// // bst.includes(23) ? console.log('Found 23') : console.log('23 not found');
-
-// bst.deleteItem(67);
-// bst.prettyPrint(bst.root);
-
-// bst.deleteItem(8);
-// bst.prettyPrint(bst.root);
-
+const bst = new BST(randomArray);
+console.log('BST Pretty Print:');
 bst.prettyPrint(bst.root);
-// const logValue = (value) => console.log(value);
-// console.log('Level Order:');
-// bst.levelOrderForEach(logValue);
-// console.log('Post Order:');
-// bst.postOrderForEach(logValue);
-// console.log('Pre Order:');
-// bst.preOrderForEach(logValue);
-// console.log('In Order:');
-// bst.inOrderForEach(logValue);
+bst.isBalanced() ? console.log('The tree is balanced.') : console.log('The tree is not balanced.');
 
-// console.log(bst.numberofNodes())
+// traversals
+const callback = value => console.log(value);
+console.log('Level-order Traversal:');
+bst.levelOrderForEach(callback);
+console.log('In-order Traversal:');
+bst.inOrderForEach(callback);
+console.log('Pre-order Traversal:');
+bst.preOrderForEach(callback);
+console.log('Post-order Traversal:');
+bst.postOrderForEach(callback);
 
-console.log(bst.depth(9))
-console.log(bst.depth(8))
-console.log(bst.depth(67))
-console.log(bst.depth(6345))
-console.log(bst.depth(10))
-
-console.log(bst.height(9))
-console.log(bst.height(8))
-console.log(bst.height(67))
-console.log(bst.height(6345))
-console.log(bst.height(10))
-
-bst.insert(10);
-// console.log(bst.depth(10))
-// console.log(bst.height(10))
-// console.log(bst.height(8))
+//  unbalancing tree by inserting values greater than 100
+bst.insert(101);
+bst.insert(102);
+console.log('BST Pretty Print after inserting values greater than 100:');
 bst.prettyPrint(bst.root);
-console.log(bst.isBalanced())
+bst.isBalanced() ? console.log('The tree is balanced.') : console.log('The tree is not balanced.');
+
+// rebalancing tree
 bst.rebalance();
+console.log('BST Pretty Print after rebalancing:');
 bst.prettyPrint(bst.root);
-console.log(bst.isBalanced())
+bst.isBalanced() ? console.log('The tree is balanced.') : console.log('The tree is not balanced.');
 
+// deleting values
+const valueToDelete = randomArray[Math.floor(Math.random() * randomArray.length)];
+console.log(`Deleting value: ${valueToDelete}`);
+bst.deleteItem(valueToDelete);
+console.log('BST Pretty Print after deletion:');
+bst.prettyPrint(bst.root);
 
+// checking if deleted value is still in the tree
+console.log(`Checking if value ${valueToDelete} is still in the tree:`, bst.includes(valueToDelete));
 
+// checking if a value that was not deleted is still in the tree
+const valueToCheck = randomArray.find(value => value !== valueToDelete);
+console.log(`Checking if value ${valueToCheck} is still in the tree:`, bst.includes(valueToCheck));
 
+// rebalancing tree again after deletion
+bst.rebalance();
+console.log('BST Pretty Print after rebalancing again:');
+bst.prettyPrint(bst.root);
+bst.isBalanced() ? console.log('The tree is balanced.') : console.log('The tree is not balanced.');
