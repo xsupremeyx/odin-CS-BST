@@ -60,4 +60,35 @@ export class BST {
             this.insert(value, node.right);
         }
     }
+    #getSuccessor = (node) => {
+        node = node.right;
+        while (node !== null && node.left !== null){
+            node = node.left;
+        }
+        return node;
+    }
+
+    deleteItem = (value, node = this.root) => {
+        if ( node === null ) return node;
+
+        if ( node.data > value ){
+            node.left = this.deleteItem(value, node.left);
+        }
+
+        else if ( node.data < value){
+            node.right = this.deleteItem(value, node.right);
+        }
+
+        else {
+            // case 1: 0 or 1 child
+            if (node.left === null) return node.right;
+            if (node.right === null) return node.left;
+
+            //  case 2: 2 children
+            const succ = this.#getSuccessor(node);
+            node.data = succ.data;
+            node.right = this.deleteItem(succ.data, node.right);
+        }
+        return node;
+    }
 }
