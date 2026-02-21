@@ -40,3 +40,16 @@ bst.prettyPrint(bst.root);
 // bst.preOrderForEach(logValue);
 // console.log('In Order:');
 // bst.inOrderForEach(logValue);
+
+// console.log(bst.numberofNodes())
+
+console.log(bst.depth(9))
+console.log(bst.depth(8))
+console.log(bst.depth(67))
+console.log(bst.depth(6345))
+console.log(bst.depth(10))
+
+console.log(bst.heightOfTree())
+
+
+

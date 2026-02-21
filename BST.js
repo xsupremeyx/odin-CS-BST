@@ -144,4 +144,37 @@ export class BST {
 
         }
     }
+
+    numberofNodes = () => {
+        let nodes = -1;
+        const countNodes = () => {
+            nodes++;
+        }
+        this.preOrderForEach(countNodes);
+        return nodes;
+    }
+
+    depth = (value, node = this.root, count = 0) => {
+        if (node === null) return undefined;
+        if (node.data === value){
+            return count;
+        }
+        if( value < node.data){
+            return this.depth(value, node.left, count + 1);
+        } 
+        return this.depth(value, node.right, count + 1);
+    }
+
+    heightOfTree = () => {
+        const value = this.root.data;
+        return this.height(value);
+    }
+
+    height = (value) => {
+        const heightOfValue = this.depth(value);
+        const heightOfTree = this.heightOfTree();
+
+        if (heightOfValue === undefined) return undefined;
+        return (heightOfTree - heightOfValue);
+    }
 }
