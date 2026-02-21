@@ -41,4 +41,23 @@ export class BST {
         if( value < node.data) return this.includes(value, node.left);
         return this.includes(value, node.right);
     }
+
+    insert = (value, node = this.root) => {
+        if (node === null) return;
+        if (node.data === value) return;
+        if( value < node.data){
+            if (node.left === null){
+                node.left = new Node(value);
+                return;
+            }
+            this.insert(value, node.left);
+        }
+        else {
+            if (node.right === null){
+                node.right = new Node(value);
+                return;
+            }
+            this.insert(value, node.right);
+        }
+    }
 }
